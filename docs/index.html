@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#050505">
+  <title>ASCII Studio</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23131315'/%3E%3Cpath d='M6 9l7 7-7 7m10 0h10' fill='none' stroke='%23ff9dbf' stroke-width='3'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<canvas id="background" aria-hidden="true"></canvas>
+<main id="terminal" aria-label="ASCII Studio">
+  <header id="bar">
+    <div class="lights">
+      <button id="close" title="Return home or close terminal (Esc)" aria-label="Close"><span>×</span></button>
+      <button id="minimize" title="Minimize (M)" aria-label="Minimize"><span>−</span></button>
+      <button id="zoom" title="Maximize or restore (F)" aria-label="Maximize"><span>+</span></button>
+    </div>
+    <h1><svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5l5 5-5 5m7 0h7"/></svg><span id="title">ascii-studio</span></h1>
+  </header>
+  <div id="workspace">
+    <section id="stage" aria-label="Preview">
+      <canvas id="tree" role="img" aria-label="A cherry blossom tree shedding petals, drawn in ASCII"></canvas>
+      <canvas id="output" hidden role="img" aria-label="Converted ASCII art"></canvas>
+      <div id="prompt">
+        <button data-key="u"><kbd>[U]</kbd> Upload image or video</button>
+        <button data-key="c"><kbd>[C]</kbd> Open camera</button>
+      </div>
+      <div id="transport" hidden>
+        <button id="play" data-key=" "></button>
+        <input id="timeline" type="range" step=".05" min="0" value="0" aria-label="Video position">
+        <span id="time"></span>
+        <button id="camera" data-key="c"><kbd>[C]</kbd> Camera</button>
+        <button id="export" data-key="e"><kbd>[E]</kbd> Export</button>
+      </div>
+    </section>
+    <aside id="panel" hidden aria-labelledby="panelTitle">
+      <div class="panelhead"><h2 id="panelTitle"></h2><button id="back" aria-label="Close menu">×</button></div>
+      <div id="menu"></div>
+    </aside>
+  </div>
+  <footer>
+    <span id="shell">guest<span>@</span>ascii<span class="path">:~</span>$<i></i></span>
+    <span id="status" role="status"></span>
+    <button data-key="s"><kbd>[S]</kbd> Settings</button>
+    <button data-key="?"><kbd>[?]</kbd> Help</button>
+  </footer>
+  <div id="grip" aria-hidden="true"></div>
+  <div id="message" hidden role="alert"></div>
+</main>
+<button id="restore" hidden><kbd>&gt;_</kbd> ascii-studio &nbsp; [M] Restore</button>
+<input type="file" id="file" accept="image/*,video/*" hidden>
+<script type="module" src="./app.js"></script>
+</body>
+</html>

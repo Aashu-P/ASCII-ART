@@ -1,0 +1,48 @@
+# Python environment and caches
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# Local browser tests, screenshots and exports
+/artifacts/
+/VERIFICATION.md
+/test-results/
+/playwright-report/
+/downloads/
+/exports/
+
+# Personal test media dropped in the project root
+/*.mp4
+/*.webm
+/*.mov
+/*.mkv
+/*.avi
+/*.png
+/*.jpg
+/*.jpeg
+/*.webp
+/*.gif
+/*.heic
+/*.ansi
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+*.local
+*.pem
+*.key
+
+# Editor, OS and temporary files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+*.tmp
+*.swp
+*~
+
