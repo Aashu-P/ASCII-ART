@@ -2,16 +2,24 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-ffa3c3)](LICENSE)
 
-Turn photos, videos, and live camera feeds into ASCII art in your browser. Choose black and white or full color, fine-tune the characters as you watch, then copy a frame or export a video.
+Turn photos, videos, and live camera feeds into ASCII art in your **phone or desktop browser**. Choose black and white or full color, fine-tune the characters as you watch, then copy a frame or export a video.
 
-**[Launch ASCII Studio](https://aashu-p.github.io/ASCII-ART/)** · [Keyboard shortcuts](#keyboard-shortcuts) · [Run locally](#run-locally) · [Report a bug](https://github.com/Aashu-P/ASCII-ART/issues)
+**[Launch ASCII Studio](https://aashu-p.github.io/ASCII-ART/)** · [Use on your phone](#use-on-your-phone) · [Keyboard shortcuts](#keyboard-shortcuts) · [Run locally](#run-locally) · [Report a bug](https://github.com/Aashu-P/ASCII-ART/issues)
 
 [![ASCII Studio opening screen with a pink cherry blossom tree drawn in text, animated cats around the terminal, and prompts to upload a file or open a camera](assets/preview.png)](https://aashu-p.github.io/ASCII-ART/)
 
-## Make your first piece
+## Use on your phone
 
-1. **Choose a source.** Drop an image or video onto the [live app](https://aashu-p.github.io/ASCII-ART/), press **U** to browse, or press **C** to use a camera. On mobile, tap the prompts.
-2. **Choose a look.** The default **Original** preset draws white characters on black. Press **P**, then **2** for **Colored**. On mobile, open **Settings** and tap the current preset.
+Open [ASCII Studio](https://aashu-p.github.io/ASCII-ART/) directly in your phone’s browser. You don’t need to install an app, connect to a computer, or use a keyboard.
+
+1. Tap **Upload image or video** to choose from your library, or tap **Open camera** and allow camera access for live ASCII.
+2. Tap **Settings**, then tap the current preset to switch between **Original** and **Colored**. Drag the sliders to adjust the preview.
+3. Close Settings and tap **Export** to save your artwork. Video recording options depend on your browser.
+
+## Use on desktop
+
+1. **Choose a source.** Drop an image or video onto the [live app](https://aashu-p.github.io/ASCII-ART/), press **U** to browse, or press **C** to use a camera.
+2. **Choose a look.** The default **Original** preset draws white characters on black. Press **P**, then **2** for **Colored**.
 3. **Adjust the detail.** Open **Settings** with **S**. Increase **Columns** for finer features or lower it for larger, more legible characters. Adjust **Gamma** to bring out detail in shadows.
 4. **Save the result.** Press **E** or tap **Export**. Pause a video first if you want a specific frame.
 
