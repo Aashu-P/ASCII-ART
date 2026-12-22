@@ -1,62 +1,120 @@
 # ASCII Studio
 
-Turn a local image, video, or live camera into ASCII art. Media stays in the browser. The site plays no sound and never asks for microphone access.
+[![License: MIT](https://img.shields.io/badge/License-MIT-ffa3c3)](LICENSE)
 
-## Run locally
+Turn photos, videos, and live camera feeds into ASCII art in your browser. Choose black and white or full color, fine-tune the characters as you watch, then copy a frame or export a video.
 
-On Windows, double-click **start.bat** in this project and open [localhost:8000](http://localhost:8000). Stop the server with Ctrl+C. To start from PowerShell, run
+**[Launch ASCII Studio](https://aashu-p.github.io/ASCII-ART/)** · [Keyboard shortcuts](#keyboard-shortcuts) · [Run locally](#run-locally) · [Report a bug](https://github.com/Aashu-P/ASCII-ART/issues)
 
-```powershell
-.\.venv\Scripts\python.exe -m http.server 8000 --bind 127.0.0.1 --directory docs
-```
+[![ASCII Studio opening screen with a pink cherry blossom tree drawn in text, animated cats around the terminal, and prompts to upload a file or open a camera](assets/preview.png)](https://aashu-p.github.io/ASCII-ART/)
 
-A new checkout needs a local virtual environment. Create one with `py -m venv .venv`. The app only needs Python’s static file server locally. Everything else runs in the browser. Keep the virtual environment, test clips and screenshots out of the published folder.
+## Make your first piece
 
-## Use the terminal
+1. **Choose a source.** Drop an image or video onto the [live app](https://aashu-p.github.io/ASCII-ART/), press **U** to browse, or press **C** to use a camera. On mobile, tap the prompts.
+2. **Choose a look.** The default **Original** preset draws white characters on black. Press **P**, then **2** for **Colored**. On mobile, open **Settings** and tap the current preset.
+3. **Adjust the detail.** Open **Settings** with **S**. Increase **Columns** for finer features or lower it for larger, more legible characters. Adjust **Gamma** to bring out detail in shadows.
+4. **Save the result.** Press **E** or tap **Export**. Pause a video first if you want a specific frame.
+
+**Your media stays on your device.** The browser processes files and camera frames locally. ASCII Studio never requests microphone access. Playback and recordings are silent.
+
+## Export formats
+
+| Output | Best for |
+| --- | --- |
+| Clipboard or TXT | Pasting plain characters into a code block or monospace editor |
+| ANSI | Preserving color in a terminal that supports ANSI escape sequences |
+| PNG | Sharing the rendered frame with its exact colors and typography |
+| WebM or MP4 | Saving a full video or recording a live camera session, depending on browser support |
+
+Video export starts at the beginning of the clip and runs in real time. Keep the tab visible until the download is ready. For a camera recording, press **E** again to stop and save. The terminal frame and background animations stay out of the export.
+
+## Keyboard shortcuts
 
 | Key | Action |
 | --- | --- |
-| U | Select an image or video. Dropping one file also works. |
-| C | Open a camera. Press again to pick another camera or stop it. |
-| S | Open settings. Edit numbers directly or adjust the sliders. |
-| P then 1 or 2 | Choose Original (black and white) or Colored. Both use the same grid and support motion. |
-| Space | Pause or resume. At zero FPS, recapture a camera still. |
-| Left / Right | Seek two seconds in a video. |
-| E | Copy text or save TXT, ANSI, PNG or silent video. |
-| Esc | Cancel a recording, dismiss a menu, or stop the source and return to the tree. |
-| F / M | Maximize or minimize the desktop terminal. Repeat to restore. |
-| Shift / Alt + arrows | Move / resize the desktop terminal. |
-| ? | Show help. |
+| **U** | Open an image or video |
+| **C** | Open the camera, then press again to switch cameras or stop |
+| **P**, then **1** or **2** | Apply Original or Colored |
+| **S** | Open or close settings |
+| **Space** | Pause or resume playback, or capture another camera still at zero FPS |
+| **←** / **→** | Seek backward or forward two seconds |
+| **E** | Open the export menu |
+| **Esc** | Cancel recording, close the current menu, or return home |
+| **F** / **M** | Maximize or minimize the desktop terminal. Repeat to restore |
+| **Shift + arrows** / **Alt + arrows** | Move or resize the desktop terminal |
+| **?** | Show help |
 
-On mobile, tap the prompts. Open Settings to select a preset or change the source. For a desktop linked phone camera, use **C** again after granting permission and select the Windows Virtual Camera. A frozen camera stays connected for recapture. Stop it with **C → Stop camera** or return home.
+## Rendering tips
 
-Use Tab and Shift+Tab to move among controls. Arrow keys adjust sliders, and Enter opens a section or activates a button. The terminal responds to shortcuts and does not execute shell commands.
+- **Detail and speed** — Both presets start at 192 columns and 24 FPS. If playback stutters, reduce columns first. Set FPS to zero to work on a still frame.
+- **Proportions** — Adjust vertical scaling if faces look stretched. Font size changes the exported image dimensions. Line height and letter spacing adjust the gaps between characters.
+- **Tone and texture** — Change brightness, contrast, gamma, or RGB luminance weights. Try Sobel edges to emphasize outlines, Bayer dithering for a regular pattern, or Floyd–Steinberg for smoother gradients.
+- **Characters and color** — Enter characters from dense to sparse, ending with a space for empty cells. Colored also offers an ANSI 256 palette under **Characters & color**.
 
-### Rendering
+> **Camera access** requires HTTPS or localhost and browser permission. Freezing a frame keeps the camera connected. Choose **C → Stop camera** or return home to release it.
 
-- Columns determine detail. Vertical scaling sets the row count relative to the source aspect ratio. The preview fits the terminal. Font size changes the rendered pixel dimensions, while line height and letter spacing change the shape of the grid.
-- Ramps run from dense to sparse. Preserve the final space for an empty cell. Each character also varies in brightness to bring out subtle detail. At least one luminance weight must be positive. The renderer normalizes the weights.
-- Original opens by default. Colored uses source colors, with an optional ANSI 256 palette under Characters & color. The cats and stars stay outside the exported artwork. Enable reduced motion in your system settings to freeze the desktop animations.
-- FPS limits the redraw rate. At zero, a video opens up to half a second in to avoid black lead-ins. Seek to choose a still. Raise FPS to play or record. Reduce columns if a device struggles.
-- Camera recording starts from the current feed. Press **E** again to stop and save. File export runs the full video from the beginning at normal speed. Keep the tab visible. Browser codec support determines WebM or MP4 availability. Long recordings can exhaust memory. Use the download link in Export if an automatic download is blocked.
-- PNG and video include only the artwork. TXT contains plain glyphs and ANSI includes terminal color codes. Clipboard access and camera capture need localhost or HTTPS.
+## Run locally
 
-## Deploy on GitHub Pages
+The app uses HTML, CSS, JavaScript modules, and Canvas. There is no build step. With Git and Python 3 installed, run the following commands.
 
-Publish only the site under `docs/`. In the repository, open **Settings → Pages → Deploy from a branch**, select the project branch and **/docs**, then save. Open the HTTPS URL Pages provides. Relative paths support a repository subdirectory. There is no build step or separate server application.
-
-For phone testing before publishing, use an authenticated HTTPS development tunnel to port 8000. Open the URL directly in Chrome, sign in if required, then tap **Open camera** and allow access. A phone using its own browser can use its own cameras independently of Phone Link.
-
-## Verify
-
-The end-to-end suite uses Playwright with installed Chrome, a temporary loopback server mounted at `/ascii/`, and two simulated cameras. It does not activate physical cameras. Install the test dependency in the project environment and run
-
-```powershell
-.\.venv\Scripts\python.exe -m pip install --no-cache-dir playwright==1.66.1
-.\.venv\Scripts\python.exe verify.py
+```sh
+git clone https://github.com/Aashu-P/ASCII-ART.git
+cd ASCII-ART
+python3 -m http.server 8000 --bind 127.0.0.1 --directory docs
 ```
 
-By default the suite looks for the five sample MP4 filenames in Downloads. To use other short, seekable clips with visible motion, run `verify.py --clips video1.mp4 video2.mp4 --photos image1.jpg image2.jpg` with the same interpreter. Screenshots, the decoded still and sample downloads stay under the ignored `artifacts/` directory.
+On Windows, use `py` in place of `python3`. Alternatively, run `py -m venv .venv` once and double-click [start.bat](start.bat) to launch the server.
 
-The self-hosted Fira Code, IBM Plex Mono, JetBrains Mono and Space Mono files come from Fontsource. Their license files are included alongside the fonts. Courier New and Consolas use system fonts where available.
+Open [http://localhost:8000](http://localhost:8000). Press **Ctrl+C** in the server terminal to stop it.
+
+### Deploy your own copy
+
+The [docs/](docs/) directory is the complete site, including fonts. Serve it from any HTTPS static host. For GitHub Pages, open **Settings → Pages**, select **Deploy from a branch**, choose your branch and **/docs**, then save.
+
+## Development
+
+| Module | Responsibility |
+| --- | --- |
+| [Renderer](docs/renderer.js) | Samples frames, maps luminance to characters, draws the canvas, and generates text and ANSI output |
+| [Media](docs/media.js) | Manages files, camera streams, playback, and video recording |
+| [Presets](docs/presets.js) and [settings](docs/settings.js) | Define rendering defaults and interactive controls |
+| [App](docs/app.js) | Connects the terminal, shortcuts, renderer, and exports |
+
+### Run the browser tests
+
+Install Google Chrome and create a Python virtual environment. The tests use Playwright with two simulated cameras. Supply your own short, seekable video with visible motion. Additional clips and photos are optional.
+
+**macOS and Linux**
+
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install playwright
+.venv/bin/python verify.py --clips path/to/clip.mp4
+```
+
+**Windows PowerShell**
+
+```powershell
+py -m venv .venv
+.\.venv\Scripts\python.exe -m pip install playwright
+.\.venv\Scripts\python.exe verify.py --clips path\to\clip.mp4
+```
+
+The [test suite](verify.py) starts a temporary local server and checks playback, rendering, downloads, camera handling, and mobile touch controls. Screenshots and sample exports go into the Git-ignored `artifacts/` directory.
+
+## Contributing
+
+[Open an issue](https://github.com/Aashu-P/ASCII-ART/issues) with your browser, device, steps to reproduce, and expected result. For rendering bugs, include the preset and column count. Share only media you are comfortable making public.
+
+For a pull request, describe the change and how you tested it. Include before-and-after screenshots for visual changes.
+
+## Fonts and credits
+
+ASCII Studio bundles Fira Code, IBM Plex Mono, JetBrains Mono, and Space Mono from [Fontsource](https://fontsource.org/). Each font’s license is included in [docs/fonts/](docs/fonts/).
+
+## License
+
+ASCII Studio is licensed under the [MIT License](LICENSE). Copyright © 2026 Aashutosh Panchal.
+
+The bundled fonts retain their [individual licenses](docs/fonts/).
 
